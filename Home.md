@@ -17,6 +17,8 @@ Only if the tests on try pass, follow-on with the next steps.
 ## Download and apply changes
 If there were changes to the test harness itself, which provide additional features or bug fixes, it might be worth getting those. As such find the ```Download-Source``` link on that page. Click it to download the latest source.
 
+**Note:** If you need the media files locally, click ```Download-Media-files``` to download them. This is a 14Gb download.
+
 **Important**: If additional videos have been added for testing, the existing set of videos on our mirror host has to be updated first! Otherwise tests would start failing due to missing media files. To inform IT for updating the files crate a bug similar to [bug 1548062](https://bugzilla.mozilla.org/show_bug.cgi?id=1548062).
 
 Once the source code has been downloaded, ensure that you are on the ```master``` branch, and then replace all the files under the eg. ```2019``` sub folder with the archive's content. Run a `git status` to check if new files have to be added, or no longer existing files to be removed. Once fixed, run `git commit -a` to commit all the changes.
