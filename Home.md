@@ -35,3 +35,13 @@ Before continuing read and understand the following warning:
 As next switch to the ```raptor``` branch, and rebase its content against the ```master``` branch by running ```git rebase master```. Usually it should just pass, but if there are merge conflicts make sure to correctly resolve those.
 
 Finally push the changes and as best create a pull request for merging those into the original repository.
+
+## Running Tests Locally
+If you need to run these tests locally, perform the following - you might want to start with (4):
+1. Clone this repo.
+1. Start a local web server, i.e. apache2 for linux.
+1. Place the cloned code into a location that is accessible to your local server.
+1. Download videos with the ```Download-Media-files``` button [from the main page](https://yttest.prod.mozaws.net/2019/main.html) (a 14 Gb download).
+1. Extract videos and add them to a folder called ```test-materials``` under ```perf-youtube-playback/2019/``` (they need to be in the same directory as ```main.html```). The path to the video files should be something like ```perf-youtube-playback/2019/test-materials/media/*```.
+1. Navigate to ```http://localhost/perf-youtube-playback/2019/main.html``` (or where ever you placed the code).
+1. Click ```[raptor] Playback Performance Tests```, then click one of the tests to start the playback.
