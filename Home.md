@@ -45,3 +45,54 @@ If you need to run these tests locally, perform the following - you might want t
 1. Extract videos and add them to a folder called ```test-materials``` under ```perf-youtube-playback/2019/``` (they need to be in the same directory as ```main.html```). The path to the video files should be something like ```perf-youtube-playback/2019/test-materials/media/*```.
 1. Navigate to ```http://localhost/perf-youtube-playback/2019/main.html``` (or where ever you placed the code).
 1. Click ```[raptor] Playback Performance Tests```, then click one of the tests to start the playback.
+
+## Upgrading to a New Year
+For updating to a new year follow these steps, in this case we use 2100 as the example year:
+
+1. First, download the 2100 year's source code from https://ytlr-cert.appspot.com/2100/main.html
+Click on Download-Source when you are at the page.
+2. Clone the mozilla/perf-youtube-playback repo locally from https://github.com/mozilla/perf-youtube-playback and run these commands:
+```
+git clone --branch master https://github.com/mozilla/perf-youtube-playback
+cd perf-youtube-playback
+mkdir 2100
+cp -R <2100-source-files-location> 2100
+git commit -a
+# Make a commit message
+git remote add myfork <YOUR-GIT-FORK>
+git push yourfork master
+```
+
+3. Make a PR for the master branch changes and land them (you can continue onto the next steps while waiting).
+
+4. Setup the raptor-2100 branch now - at the end of these commands, your folder should no longer contain the 2*** folders, and contain the contents of the 2100 folder:
+```
+git checkout master
+git branch raptor-2100
+git checkout raptor-2100
+cp -R 2100/. .
+# Remove all 2*** folders
+rm -rf 2*
+git commit -a
+# Make a commit message
+# You could push to your fork's raptor-2100 branch now as well if you want (not required)
+```
+
+5. Port all the patches from the 2099 branch into the 2100 branch:
+```
+# Checkout the previous year's branch
+git checkout raptor-2099
+
+# Find the first and last commits to rebase onto the new branch. Each branch will have some commits which shouldn't be rebased because they create the
+# folder strucutre from the master branch. Pick the first commit which is unrelated to structuring.
+# The last commit should be the newest commit in that branch.
+git rebase --onto raptor-2100 <COMMIT-START> <COMMIT-END>
+# Fix conflicts as you go along (`git add CONFLICTED-CHANGES`, then `git rebase --continue` as you move through them).
+
+# After completing this, push to your fork and make a PR to add a new branch (or to the mozilla repo in the raptor-2100 branch)
+git push myfork raptor-2100 # OR git push origin raptor-2100
+```
+
+6. File an issue and mention @bqbn in there so he can setup the new branch in production. See this issue for instructions on how to set it up: https://github.com/mozilla/perf-youtube-playback/issues/19
+
+7. Test the page locally within Raptor to make sure it still works - push fixes to the mozilla/raptor-2100 branch. Once it works, tests can be setup for the new year.
